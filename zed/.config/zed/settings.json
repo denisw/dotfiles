@@ -21,8 +21,6 @@
     "group_by": "staging",
     "tree_view": true,
   },
-  "agent": {
-  },
   "theme": {
     "mode": "system",
     "light": "GitHub Light",
@@ -83,17 +81,16 @@
     },
     "JavaScript": {
       "tab_size": 2,
-      "format_on_save": "on",
       "language_servers": [
         "typescript-ls",
-        "!vtsls",
         "!typescript-language-server",
+        "!vtsls",
         "...",
       ],
+      "format_on_save": "on",
       "formatter": {
-        "external": {
-          "command": "node_modules/.bin/prettier",
-          "arguments": ["--stdin-filepath", "{buffer_path}"],
+        "language_server": {
+          "name": "oxfmt",
         },
       },
     },
@@ -138,17 +135,16 @@
     },
     "TypeScript": {
       "tab_size": 2,
-      "format_on_save": "on",
       "language_servers": [
         "typescript-ls",
-        "!vtsls",
         "!typescript-language-server",
+        "!vtsls",
         "...",
       ],
+      "format_on_save": "on",
       "formatter": {
-        "external": {
-          "command": "node_modules/.bin/prettier",
-          "arguments": ["--stdin-filepath", "{buffer_path}"],
+        "language_server": {
+          "name": "oxfmt",
         },
       },
     },
@@ -166,6 +162,16 @@
     },
   },
   "lsp": {
+    "oxlint": {
+      "settings": {
+        "initialization_options": {},
+      },
+    },
+    "oxfmt": {
+      "settings": {
+        "initialization_options": {},
+      },
+    },
     "vtsls": {
       "settings": {
         "typescript": {
