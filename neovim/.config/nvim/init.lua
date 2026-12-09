@@ -265,6 +265,9 @@ require("blink.cmp").setup({
     preset = "super-tab",
     ["<C-k>"] = { "show_documentation", "hide_documentation" },
   },
+  sources = {
+    default = { "lsp", "path" },
+  },
 })
 
 -- conform.nvim
