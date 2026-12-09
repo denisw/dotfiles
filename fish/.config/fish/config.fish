@@ -32,14 +32,8 @@ fish_add_path "$HOME/.cargo/bin"
 # Go
 fish_add_path "$HOME/go/bin"
 
-# JBang
-fish_add_path "$HOME/.jbang/bin"
-
 # Mise
 fish_add_path "$HOME/.local/share/mise/shims/"
-
-# pip --user (Python)
-fish_add_path "$HOME/Library/Python/3.11/bin"
 
 # ~/bin
 fish_add_path --append "$HOME/bin"
