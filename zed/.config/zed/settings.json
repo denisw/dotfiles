@@ -7,6 +7,11 @@
 // custom settings, run the `open default settings` command
 // from the command palette or from `Zed` application menu.
 {
+  "diagnostics": {
+    "lsp_pull_diagnostics": {
+      "debounce_ms": 500
+    }
+  },
   "remove_trailing_whitespace_on_save": true,
   "cli_default_open_behavior": "new_window",
   "title_bar": {
