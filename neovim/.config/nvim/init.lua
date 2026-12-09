@@ -104,6 +104,7 @@ vim.pack.add({
   -- Colorschemes
   "https://github.com/catppuccin/nvim",
   "https://github.com/edeneast/nightfox.nvim",
+  "https://github.com/miikanissi/modus-themes.nvim",
   "https://github.com/rose-pine/neovim",
 
   -- Mini.nvim
@@ -111,7 +112,6 @@ vim.pack.add({
 
   -- Editing
   "https://github.com/tpope/vim-rsi", -- Readline-style key bindings
-  { src = "https://github.com/saghen/blink.cmp", version = "v1" }, -- Auto-completion
   "https://github.com/stevearc/conform.nvim", -- Format on save
   "https://github.com/iamcco/markdown-preview.nvim", -- Markdown preview in browser
   "https://github.com/jake-stewart/multicursor.nvim.git", -- Multiple cursors
@@ -258,17 +258,34 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 -- Editing ====================================================================
 
--- Blink.cmp
+-- Auto-completion
 
-require("blink.cmp").setup({
-  keymap = {
-    preset = "super-tab",
-    ["<C-k>"] = { "show_documentation", "hide_documentation" },
-  },
-  sources = {
-    default = { "lsp", "path" },
-  },
+vim.o.autocomplete = true
+vim.o.complete = "o"
+vim.o.completeopt = "menuone,noselect,fuzzy,popup"
+
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(event)
+    local client = assert(vim.lsp.get_client_by_id(event.data.client_id))
+    if client:supports_method("textDocument/completion") then
+      vim.lsp.completion.enable(true, client.id, event.buf, {
+        autotrigger = true,
+      })
+    end
+  end,
 })
+
+-- Let <Tab> accepts the selected (or first) item, jump forward in an active
+-- snippet, or insert a tab.
+vim.keymap.set("i", "<Tab>", function()
+  if vim.fn.pumvisible() == 1 then
+    local selected = vim.fn.complete_info({ "selected" }).selected
+    return selected == -1 and "<C-n><C-y>" or "<C-y>"
+  elseif vim.snippet.active({ direction = 1 }) then
+    return "<Cmd>lua vim.snippet.jump(1)<CR>"
+  end
+  return "<Tab>"
+end, { expr = true })
 
 -- conform.nvim
 
@@ -434,9 +451,9 @@ require("mason-lspconfig").setup({
   automatic_enable = false,
   ensure_installed = {
     "eslint",
-    "gopls",
-    "pyrefly",
-    "ruff",
+    -- "gopls",
+    -- "pyrefly",
+    -- "ruff",
     "ts_ls",
     "tailwindcss",
   },
