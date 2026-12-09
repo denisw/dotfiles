@@ -19,6 +19,15 @@
     "neovim": "dayfox",
     "wezterm": "dayfox"
   },
+  "modus": {
+    "neovim": "modus"
+  },
+  "modus-operandi": {
+    "neovim": "modus_operandi"
+  },
+  "modus-vivendi": {
+    "neovim": "modus_vivendi"
+  },
   "nightfox": {
     "neovim": "nightfox",
     "wezterm": "nightfox"
