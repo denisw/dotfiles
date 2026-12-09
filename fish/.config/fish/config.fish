@@ -9,7 +9,7 @@ abbr -a gc git commit
 abbr -a gc! git commit --amend
 abbr -a gco git checkout
 abbr -a gd git diff
-abbr -a gl git pull
+abbr -a gl git pull --rebase --autostash
 abbr -a glog git log --oneline
 abbr -a gp git push
 abbr -a gp! git push --force-with-lease
