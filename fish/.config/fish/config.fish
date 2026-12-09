@@ -68,3 +68,13 @@ end
 if type -q direnv
     direnv hook fish | source
 end
+
+###########################################################################
+# Local device-specific configuration
+###########################################################################
+
+set -l local_config_file "$__fish_config_dir/config.local.fish"
+
+if test -f "$local_config_file"
+  source "$local_config_file"
+end

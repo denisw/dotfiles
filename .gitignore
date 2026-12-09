@@ -31,6 +31,7 @@ emacs/.emacs.d/var
 
 # Fish
 fish/.config/fish/fish_variables
+fish/.config/fish/config.local.fish
 
 # Homebrew
 .Brewfile.lock.json
