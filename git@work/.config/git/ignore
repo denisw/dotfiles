@@ -1,0 +1,26 @@
+# direnv
+.envrc
+
+# macOS
+.DS_Store
+
+# JetBrains IDEs
+.idea
+
+# Neovim
+.exrc
+.nvim.lua
+
+# Zed
+.zed
+
+# Mise
+# mise.toml
+
+# Claude
+**/.claude/.cc-writes/
+**/.claude/settings.local.json
+
+# Temporary files
+tmp
+scratch.ts

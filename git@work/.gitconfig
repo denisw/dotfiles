@@ -1,0 +1,19 @@
+[user]
+	name = Denis Washington
+	email = denis.washington@digitalservice.bund.de
+	signingkey = ED93E442C97191BA!
+
+[push]
+	default = simple
+	autoSetupRemote = true
+
+[init]
+	defaultBranch = main
+[diff]
+	algorithm = histogram
+[commit]
+	gpgsign = true
+[tag]
+	gpgsign = true
+[gpg "ssh"]
+	program = /opt/homebrew/bin/ssh-keygen
