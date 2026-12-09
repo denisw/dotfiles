@@ -3,8 +3,7 @@
 ###########################################################################
 
 # Agents
-brew "opencode"
-cask "copilot-cli"
+brew "nono"
 
 # Containers
 brew "colima"
@@ -30,14 +29,20 @@ cask "font-symbols-only-nerd-font"
 brew "git"
 brew "lazygit"
 
+# GPG, OpenSSH & Yubikey
+brew "gnupg"
+brew "openssh"
+brew "pinentry-mac"
+brew "ykman"
+
 # Shells & Terminals
 brew "bash"
 brew "fish"
 brew "zsh"
 cask "ghostty"
-cask "wezterm@nightly"
 
 # Tools
+brew "curl"
 brew "direnv"
 brew "fd"
 brew "fzf"
@@ -45,36 +50,16 @@ brew "gh"
 brew "jq"
 brew "make"
 brew "mise"
-brew "rclone"
 brew "ripgrep"
 brew "stow"
-brew "watch"
 brew "watchman"
-cask "hammerspoon"
 
 ###########################################################################
 # Programming Languages
 ###########################################################################
 
-# Go
-brew "go"
-
-# Java
-brew "maven"
-cask "temurin@25"
-
-# PHP
-brew "composer"
-brew "coreutils"
-brew "php"
-
 # Node.js
 brew "node"
-
-# Python
-brew "pipx"
-brew "python@3.14"
-brew "uv"
 
 # Shell
 brew "shellcheck"
@@ -82,7 +67,7 @@ brew "shellcheck"
 # Terraform / OpenTofu
 tap "hashicorp/tap"
 brew "opentofu"
-# brew "terraform"
+brew "terraform"
 
 ###########################################################################
 # Platforms
@@ -95,6 +80,11 @@ cask "1password-cli"
 # Kubernetes
 brew "k9s"
 brew "kubernetes-cli"
+brew "kustomize"
 
-# PostgreSQL
-brew "postgresql"
+# STACKIT
+tap "stackitcloud/tap"
+cask "stackit"
+
+# Trivy
+brew "trivy"
